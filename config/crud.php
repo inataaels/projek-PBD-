@@ -90,6 +90,12 @@ function crud_page(array $c) {
     foreach ($rows as $i => $r) {
         echo '<tr><td>' . ($i + 1) . '</td>';
         foreach ($c['columns'] as $col) {
+            if (isset($c['render_cell'][$col[1]])) {
+                echo '<td>';
+                $c['render_cell'][$col[1]]($r);
+                echo '</td>';
+                continue;
+            }
             $v = $r[$col[1]];
             echo '<td>' . (($col[2] ?? '') === 'rp' ? rp($v) : e($v)) . '</td>';
         }
