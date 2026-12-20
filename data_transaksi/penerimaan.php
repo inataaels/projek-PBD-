@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 
 // sisa yang belum diterima per baris detail pengadaan
 function item_terima($conn, $idpengadaan) {

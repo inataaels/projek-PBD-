@@ -1,5 +1,5 @@
 <?php
-require_once 'config/crud.php';
+require_once __DIR__ . '/../config/crud.php';
 crud_page([
   'title'=>'Vendor','file'=>'vendor.php','table'=>'vendor','pk'=>'idvendor','soft'=>['status','N'],
   'fields'=>[

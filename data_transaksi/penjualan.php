@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {

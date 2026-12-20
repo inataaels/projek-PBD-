@@ -2,6 +2,8 @@
 require_once __DIR__ . '/database.php';
 
 const PPN_PERSEN = 11;
+// Alamat dasar proyek di browser (sesuaikan jika nama folder di htdocs berbeda)
+const BASE_URL = '/bukukita/';
 
 /* ---------- Helper umum ---------- */
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -48,10 +50,10 @@ function boleh($file) {
     return $a[$r] === null || in_array($file, $a[$r]);
 }
 function require_login() {
-    if (empty($_SESSION['iduser'])) redirect('halaman_login.php');
+    if (empty($_SESSION['iduser'])) redirect(BASE_URL . 'auth/halaman_login.php');
     if (!boleh(basename($_SERVER['PHP_SELF']))) {
         http_response_code(403);
-        die('<p style="font-family:sans-serif;padding:30px">Anda tidak memiliki akses ke halaman ini. <a href="index.php">Kembali</a></p>');
+        die('<p style="font-family:sans-serif;padding:30px">Anda tidak memiliki akses ke halaman ini. <a href="' . BASE_URL . 'index.php">Kembali</a></p>');
     }
 }
 function user_field() {
@@ -108,31 +110,33 @@ function item_table(array $barang, bool $stok = false, bool $hargaReadonly = fal
 }
 
 function page_header($title, $active) {
+    // Path menu relatif terhadap folder proyek; $active tetap berupa nama file (mis. 'barang.php')
     $menu = [
         'MENU UTAMA' => [['index.php', 'Dashboard']],
-        'DATA MASTER' => [['role.php', 'Role'], ['user.php', 'User'], ['margin.php', 'Margin Penjualan'],
-                          ['satuan.php', 'Satuan'], ['vendor.php', 'Vendor'], ['barang.php', 'Barang']],
-        'TRANSAKSI' => [['pengadaan.php', 'Pengadaan'], ['penerimaan.php', 'Penerimaan'],
-                        ['penjualan.php', 'Penjualan'], ['retur.php', 'Retur']],
-        'LAPORAN' => [['kartu_stok.php', 'Kartu Stok']],
+        'DATA MASTER' => [['data_master/role.php', 'Role'], ['data_master/user.php', 'User'],
+                          ['data_master/margin.php', 'Margin Penjualan'], ['data_master/satuan.php', 'Satuan'],
+                          ['data_master/vendor.php', 'Vendor'], ['data_master/barang.php', 'Barang']],
+        'TRANSAKSI' => [['data_transaksi/pengadaan.php', 'Pengadaan'], ['data_transaksi/penerimaan.php', 'Penerimaan'],
+                        ['data_transaksi/penjualan.php', 'Penjualan'], ['data_transaksi/retur.php', 'Retur']],
+        'LAPORAN' => [['laporan/kartu_stok.php', 'Kartu Stok']],
     ];
     echo '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>' . e($title) . ' - BukuKita</title>
-    <link rel="stylesheet" href="assets/style.css"></head><body>
+    <link rel="stylesheet" href="' . BASE_URL . 'assets/style.css"></head><body>
     <div class="sidebar"><h2>BukuKita</h2>';
     foreach ($menu as $judul => $links) {
-        $links = array_filter($links, fn($l) => boleh($l[0]));
+        $links = array_filter($links, fn($l) => boleh(basename($l[0])));
         if (!$links) continue;
         echo '<p class="menu-title">' . $judul . '</p>';
         foreach ($links as [$href, $label]) {
-            echo '<a href="' . $href . '"' . ($href === $active ? ' class="active"' : '') . '>' . $label . '</a>';
+            echo '<a href="' . BASE_URL . $href . '"' . (basename($href) === $active ? ' class="active"' : '') . '>' . $label . '</a>';
         }
     }
-    echo '<div class="userbox">' . e($_SESSION['username']) . '<small>' . e($_SESSION['role']) . '</small><a href="logout.php">Logout</a></div>';
+    echo '<div class="userbox">' . e($_SESSION['username']) . '<small>' . e($_SESSION['role']) . '</small><a href="' . BASE_URL . 'auth/logout.php">Logout</a></div>';
     echo '</div><div class="content"><h1>' . e($title) . '</h1>' . flash();
 }
 
 function page_footer() {
-    echo '</div><script src="assets/app.js"></script></body></html>';
+    echo '</div><script src="' . BASE_URL . 'assets/app.js"></script></body></html>';
 }

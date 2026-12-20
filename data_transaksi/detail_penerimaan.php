@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 $id = (int)($_GET['id'] ?? 0);
 $h = q($conn, "SELECT pn.*, u.username FROM penerimaan pn JOIN user u ON pn.iduser=u.iduser WHERE pn.idpenerimaan=?", [$id]);
 if (!$h) { flash('Data tidak ditemukan.', 'err'); redirect('penerimaan.php'); }

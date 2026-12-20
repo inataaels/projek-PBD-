@@ -1,7 +1,8 @@
 <?php
-require_once 'config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
-if (!empty($_SESSION['iduser'])) { header('Location: index.php'); exit; }
+// File ini ada di folder auth/, jadi index.php ada satu level di atasnya
+if (!empty($_SESSION['iduser'])) { header('Location: ../index.php'); exit; }
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['iduser']   = $row['iduser'];
         $_SESSION['username'] = $row['username'];
         $_SESSION['role']     = $row['nama_role'];
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
     $error = 'Username atau password salah.';
@@ -30,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - BukuKita</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="login-page">
     <form method="post" class="login-box">

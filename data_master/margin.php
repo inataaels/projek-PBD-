@@ -1,5 +1,5 @@
 <?php
-require_once 'config/crud.php';
+require_once __DIR__ . '/../config/crud.php';
 crud_page([
   'title'=>'Margin Penjualan','file'=>'margin.php','table'=>'margin_penjualan','pk'=>'idmargin_penjualan','soft'=>['status',0],
   'fields'=>[

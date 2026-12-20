@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 $id = (int)($_GET['id'] ?? 0);
 $h = q($conn, "SELECT p.*, u.username, m.persen FROM penjualan p JOIN user u ON p.iduser=u.iduser
     JOIN margin_penjualan m ON p.idmargin_penjualan=m.idmargin_penjualan WHERE p.idpenjualan=?", [$id]);

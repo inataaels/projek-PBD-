@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 
 function item_retur($conn, $idpenerimaan) {
     return q($conn, "SELECT dp.iddetail_penerimaan, dp.barang_idbarang, b.nama, dp.jumlah_terima,

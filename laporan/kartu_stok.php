@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 page_header('Kartu Stok', 'kartu_stok.php');
 $pilih = (int)($_GET['idbarang'] ?? 0);
 $jenis = ['P' => 'Penerimaan', 'J' => 'Penjualan', 'R' => 'Retur'];

@@ -1,5 +1,5 @@
 <?php
-require_once 'config/layout.php';
+require_once __DIR__ . '/../config/layout.php';
 $id = (int)($_GET['id'] ?? 0);
 $h = q($conn, "SELECT p.*, p.`timestamp` AS tgl, v.nama_vendor, u.username FROM pengadaan p
     JOIN vendor v ON p.vendor_idvendor=v.idvendor JOIN user u ON p.user_iduser=u.iduser WHERE p.idpengadaan=?", [$id]);
